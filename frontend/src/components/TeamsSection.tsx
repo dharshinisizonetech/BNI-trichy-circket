@@ -19,13 +19,6 @@ type Team = {
 
 const baseTeams = TEAM_SQUADS as Team[];
 
-const CARD_COLORS = [
-  "var(--primary)",
-  "var(--secondary)",
-  "var(--accent)",
-  "var(--primary-light)",
-];
-
 const initialsFromName = (value: string) => {
   const normalized = value.trim();
   const trailingNumber = normalized.match(/(\d+)\s*$/);
@@ -139,10 +132,6 @@ const TeamsSection = () => {
     [selectedTeamShort, teams],
   );
 
-  const selectedTeamIndex = selectedTeam ? teams.findIndex((team) => team.short === selectedTeam.short) : -1;
-  const selectedTeamColor =
-    selectedTeamIndex >= 0 ? CARD_COLORS[selectedTeamIndex % CARD_COLORS.length] : CARD_COLORS[0];
-
   useEffect(() => {
     const refreshPlayers = () => setRegisteredPlayers(loadRegisteredPlayers());
     window.addEventListener("focus", refreshPlayers);
@@ -183,46 +172,65 @@ const TeamsSection = () => {
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5">
             {teams.map((team, index) => {
-              const color = CARD_COLORS[index % CARD_COLORS.length];
               return (
                 <button
                   key={team.short}
                   type="button"
                   onClick={() => setSelectedTeamShort(team.short)}
-                  className="group rounded-xl p-3 text-center transition-all duration-300 hover:-translate-y-1 animate-fade-up focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:p-5"
+                  className="gold-panel group relative overflow-hidden p-4 text-center transition-all duration-300 hover:-translate-y-1 hover:glow-gold animate-fade-up focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:p-5"
                   style={{
-                    background: `linear-gradient(160deg, ${color}2B 0%, ${color}17 55%, rgba(var(--dark-surface-rgb), 0.72) 100%)`,
-                    border: `1px solid ${color}88`,
-                    boxShadow: `0 0 22px ${color}24`,
+                    borderColor: "rgba(var(--primary-rgb), 0.42)",
+                    boxShadow: "0 18px 34px rgba(var(--primary-rgb), 0.14)",
                     animationDelay: `${index * 70}ms`,
                   }}
                 >
                   <div
-                    className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full text-sm font-heading font-bold text-foreground transition-transform group-hover:scale-110 sm:h-16 sm:w-16 sm:text-lg"
+                    className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full blur-2xl transition-transform duration-300 group-hover:scale-125"
                     style={{
-                      border: `2px solid ${color}AA`,
-                      background: `radial-gradient(circle at 30% 20%, rgba(255,255,255,0.65), ${color}33)`,
+                      background: "rgba(var(--primary-light-rgb), 0.24)",
                     }}
-                  >
-                    {TEAM_LOGOS[team.short] && !logoErrors[team.short] ? (
-                      <img
-                        src={TEAM_LOGOS[team.short]}
-                        alt={`${team.name} logo`}
-                        className="h-10 w-10 rounded-full object-contain sm:h-12 sm:w-12"
-                        loading="lazy"
-                        onError={() => setLogoErrors((prev) => ({ ...prev, [team.short]: true }))}
-                      />
-                    ) : (
-                      initialsFromName(team.name)
-                    )}
+                  />
+                  <div className="relative flex flex-col items-center">
+                    <h3 className="min-h-[2.5rem] font-heading text-sm font-semibold leading-tight text-foreground sm:text-base">
+                      {team.name}
+                    </h3>
+                    <div
+                      className="mt-2.5 flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full p-[3px] text-sm font-heading font-bold text-foreground transition-transform group-hover:scale-110 sm:h-20 sm:w-20 sm:text-lg"
+                      style={{
+                        background:
+                          "linear-gradient(145deg, rgba(var(--primary-light-rgb),0.95), rgba(var(--primary-rgb),0.82))",
+                        boxShadow:
+                          "0 12px 22px rgba(var(--primary-rgb), 0.2), inset 0 1px 0 rgba(255,255,255,0.55)",
+                      }}
+                    >
+                      <div className="flex h-full w-full items-center justify-center rounded-full bg-[rgba(255,248,240,0.96)] shadow-[inset_0_1px_8px_rgba(212,175,55,0.18)]">
+                        {TEAM_LOGOS[team.short] && !logoErrors[team.short] ? (
+                          <img
+                            src={TEAM_LOGOS[team.short]}
+                            alt={`${team.name} logo`}
+                            className="h-full w-full rounded-full object-cover"
+                            loading="lazy"
+                            onError={() => setLogoErrors((prev) => ({ ...prev, [team.short]: true }))}
+                          />
+                        ) : (
+                          initialsFromName(team.name)
+                        )}
+                      </div>
+                    </div>
                   </div>
-                  <h3 className="font-heading text-xs font-semibold leading-tight text-foreground sm:text-sm">{team.name}</h3>
-                  <p className="mt-1 text-xs text-muted-foreground">{team.captain}</p>
-                  <p className="mt-3">
-                    <span className="inline-flex items-center rounded-full border border-primary/80 bg-[linear-gradient(135deg,rgba(var(--background-rgb),0.95),rgba(var(--primary-rgb),0.32))] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-foreground shadow-[0_0_14px_rgba(var(--primary-rgb),0.32)]">
+
+                  <div className="relative mt-5 flex justify-center">
+                    <span
+                      className="inline-flex items-center rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider"
+                      style={{
+                        color: "var(--foreground)",
+                        background: "linear-gradient(135deg, rgba(var(--background-rgb),0.95), rgba(var(--primary-rgb),0.18))",
+                        border: "1px solid rgba(var(--primary-rgb),0.35)",
+                      }}
+                    >
                       View Squad
                     </span>
-                  </p>
+                  </div>
                 </button>
               );
             })}
@@ -242,14 +250,23 @@ const TeamsSection = () => {
             className="mx-auto max-w-5xl animate-fade-up rounded-2xl border p-4 sm:p-8"
             style={{
               background:
-                "linear-gradient(165deg, rgba(var(--background-rgb),0.98) 0%, rgba(var(--surface-dim-rgb),0.96) 50%, rgba(var(--primary-light-rgb),0.3) 100%)",
-              borderColor: "rgba(var(--primary-rgb), 0.45)",
+                "linear-gradient(165deg, rgba(var(--background-rgb),0.99) 0%, rgba(var(--surface-rgb),0.98) 42%, rgba(var(--primary-light-rgb),0.2) 100%)",
+              borderColor: "rgba(var(--primary-rgb), 0.34)",
+              boxShadow: "0 30px 60px rgba(var(--dark-surface-rgb), 0.22)",
             }}
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+            <div className="mb-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-primary/20 bg-[linear-gradient(145deg,rgba(255,248,240,0.96),rgba(212,175,55,0.14))] p-4 sm:flex-row sm:items-center sm:p-5">
               <div className="flex min-w-0 items-center gap-3 sm:gap-4">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-primary/60 bg-primary/15 font-heading text-sm font-bold text-foreground">
+                <div
+                  className="flex h-14 w-14 items-center justify-center rounded-full font-heading text-sm font-bold text-foreground"
+                  style={{
+                    border: "2px solid rgba(var(--primary-light-rgb), 0.88)",
+                    background:
+                      "radial-gradient(circle at 30% 20%, rgba(255,255,255,0.88), rgba(var(--primary-light-rgb),0.34))",
+                    boxShadow: "0 12px 22px rgba(var(--primary-rgb), 0.12)",
+                  }}
+                >
                   {TEAM_LOGOS[selectedTeam.short] && !logoErrors[selectedTeam.short] ? (
                     <img
                       src={TEAM_LOGOS[selectedTeam.short]}
@@ -265,13 +282,20 @@ const TeamsSection = () => {
                 <div className="min-w-0">
                   <h3 className="break-words font-heading text-xl text-foreground sm:text-2xl">{selectedTeam.name}</h3>
                   <p className="text-sm text-muted-foreground">Captain: {selectedTeam.captain}</p>
-                  <p className="text-xs text-foreground/80">Squad members: {selectedTeam.members.length}</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary/80">
+                    Squad members: {selectedTeam.members.length}
+                  </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedTeamShort(null)}
-                className="self-start rounded-md border border-primary/55 bg-background/80 px-3 py-1.5 text-sm text-foreground hover:bg-background sm:self-auto"
+                className="self-start rounded-md bg-background/80 px-3 py-1.5 text-sm text-foreground hover:bg-background sm:self-auto"
+                style={{
+                  border: "1px solid rgba(var(--primary-rgb), 0.34)",
+                  boxShadow: "0 8px 20px rgba(var(--primary-rgb), 0.1)",
+                  background: "linear-gradient(145deg, rgba(255,248,240,0.96), rgba(212,175,55,0.16))",
+                }}
               >
                 Close
               </button>
@@ -284,9 +308,9 @@ const TeamsSection = () => {
                   className="flex items-start gap-3 rounded-xl border p-4 animate-fade-up transition-all duration-300 hover:-translate-y-0.5 sm:items-center"
                   style={{
                     background:
-                      "linear-gradient(160deg, rgba(var(--background-rgb),0.98) 0%, rgba(var(--surface-dim-rgb),0.96) 100%)",
-                    borderColor: "rgba(var(--primary-rgb),0.38)",
-                    boxShadow: "0 10px 22px rgba(var(--dark-surface-rgb),0.12)",
+                      "linear-gradient(160deg, rgba(255,248,240,0.98) 0%, rgba(212,175,55,0.16) 100%)",
+                    borderColor: "rgba(var(--primary-rgb), 0.24)",
+                    boxShadow: "0 10px 22px rgba(var(--dark-surface-rgb), 0.08)",
                     animationDelay: `${index * 35}ms`,
                   }}
                 >
@@ -296,7 +320,8 @@ const TeamsSection = () => {
                       alt={player.name}
                       className="h-16 w-16 rounded-full object-cover"
                       style={{
-                        border: `2px solid ${selectedTeamColor}AA`,
+                        border: "2px solid rgba(var(--primary-rgb), 0.58)",
+                        boxShadow: "0 8px 16px rgba(var(--primary-rgb), 0.12)",
                       }}
                       loading="lazy"
                     />
@@ -304,8 +329,9 @@ const TeamsSection = () => {
                     <div
                       className="flex h-16 w-16 items-center justify-center rounded-full font-heading text-sm font-bold text-foreground"
                       style={{
-                        border: `2px solid ${selectedTeamColor}AA`,
-                        background: `radial-gradient(circle at 30% 20%, rgba(255,255,255,0.65), ${selectedTeamColor}33)`,
+                        border: "2px solid rgba(var(--primary-rgb), 0.58)",
+                        background:
+                          "radial-gradient(circle at 30% 20%, rgba(255,255,255,0.82), rgba(var(--primary-light-rgb),0.3))",
                       }}
                     >
                       {initialsFromName(getDisplayPlayerName(player, index + 1))}

@@ -27,10 +27,10 @@ const TEAM_DEFS: TeamDef[] = [
   { name: "Nest", short: "NST" },
   { name: "PRINCE", short: "PRC" },
   { name: "SPARK", short: "SPK" },
-  { name: "PD A", short: "PDA" },
-  { name: "PD B", short: "PDB" },
-  { name: "TRICHY A", short: "TRA" },
-  { name: "TRICHY B", short: "TRB" },
+  { name: "OSCAR", short: "PDA" },
+  { name: "TYCOON", short: "PDB" },
+  { name: "ROYALS", short: "TRA" },
+  { name: "WARRIORS", short: "TRB" },
 ];
 
 const ROLES = ["Batter", "Bowler", "All-Rounder", "WK-Batter"];

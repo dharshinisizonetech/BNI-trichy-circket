@@ -1,7 +1,7 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import TeamsSection from "@/components/TeamsSection";
-import VideosSection from "@/components/VideosSection";
+import NewsBlogsSection from "@/components/NewsBlogsSection";
 import SponsorsSection from "@/components/SponsorsSection";
 import Footer from "@/components/Footer";
 import { useEffect } from "react";
@@ -25,9 +25,9 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <HeroSection />
-      <TeamsSection />
-      <VideosSection />
       <SponsorsSection />
+      <TeamsSection />
+      <NewsBlogsSection />
       <Footer />
     </div>
   );

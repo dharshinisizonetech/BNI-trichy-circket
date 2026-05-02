@@ -3,12 +3,13 @@ import { Menu, X } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import brandImage from "../assets/Cricket_logo.png";
 
-const navItems = ["Home", "Live Scores", "Matches", "Group", "Teams", "Points Table", "Videos", "Sponsors"];
+const navItems = ["Home", "Live Scores", "Matches", "Group", "Teams", "Points Table", "Sponsors", "News & Blogs"];
 const LIVE_SCORES_ROUTE = "/live-scores";
 const REGISTER_ROUTE = "/register";
 const POINTS_TABLE_ROUTE = "/points-table";
 const MATCHES_ROUTE = "/matches";
 const GROUP_ROUTE = "/group";
+const NEWS_ROUTE = "/news";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
@@ -54,6 +55,11 @@ const Navbar = () => {
     setOpen(false);
   };
 
+  const openNews = () => {
+    navigate(NEWS_ROUTE);
+    setOpen(false);
+  };
+
   const openRegister = () => {
     navigate(REGISTER_ROUTE);
     setOpen(false);
@@ -66,7 +72,7 @@ const Navbar = () => {
           <img
             src={brandImage}
             alt="Brand logo"
-            className="h-14 w-auto object-contain mix-blend-multiply contrast-125 saturate-125 brightness-95 drop-shadow-[0_4px_10px_rgba(var(--dark-surface-rgb),0.22)] md:h-20"
+            className="h-12 w-auto object-contain mix-blend-multiply contrast-125 saturate-125 brightness-95 drop-shadow-[0_4px_10px_rgba(var(--dark-surface-rgb),0.22)] md:h-15"
           />
         </div>
 
@@ -83,7 +89,9 @@ const Navbar = () => {
                       ? openGroup()
                       : item === "Live Scores"
                         ? openLiveScores()
-                        : scrollTo(item.toLowerCase().replace(/\s+/g, "-"))
+                        : item === "News & Blogs"
+                          ? openNews()
+                          : scrollTo(item.toLowerCase().replace(/\s+/g, "-"))
               }
               className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
             >
@@ -127,7 +135,9 @@ const Navbar = () => {
                       ? openGroup()
                       : item === "Live Scores"
                         ? openLiveScores()
-                        : scrollTo(item.toLowerCase().replace(/\s+/g, "-"))
+                        : item === "News & Blogs"
+                          ? openNews()
+                          : scrollTo(item.toLowerCase().replace(/\s+/g, "-"))
               }
               className="block w-full text-left text-sm font-medium text-muted-foreground hover:text-primary transition-colors py-2"
             >

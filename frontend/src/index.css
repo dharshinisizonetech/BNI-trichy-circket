@@ -173,6 +173,51 @@
   .animate-team-right {
     animation: team-right 0.4s ease forwards;
   }
+
+  @keyframes dummyBall {
+    0% { left: 73%; top: 23%; transform: scale(0.8); }
+    45% { left: 48%; top: 38%; transform: scale(1); }
+    100% { left: 18%; top: 64%; transform: scale(0.75); }
+  }
+
+  @keyframes dummyProgress {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(220%); }
+  }
+
+  @keyframes highlightCamera {
+    0%, 100% { transform: scale(1.05) translateX(-1%); }
+    50% { transform: scale(1.12) translateX(1.5%); }
+  }
+
+  @keyframes highlightCrowd {
+    0%, 100% { opacity: 0.58; transform: translateY(0); }
+    50% { opacity: 0.9; transform: translateY(-4px); }
+  }
+
+  @keyframes highlightBat {
+    0%, 38% { transform: rotate(28deg); }
+    52% { transform: rotate(-58deg) translateX(8px); }
+    100% { transform: rotate(28deg); }
+  }
+
+  @keyframes highlightBall {
+    0% { left: 35%; top: 67%; transform: scale(0.72); opacity: 0; }
+    18% { opacity: 1; }
+    45% { left: 49%; top: 50%; transform: scale(1); opacity: 1; }
+    100% { left: 83%; top: 23%; transform: scale(0.56); opacity: 0; }
+  }
+
+  @keyframes highlightFlash {
+    0%, 42% { opacity: 0; transform: scale(0.75) rotate(-4deg); }
+    55% { opacity: 1; transform: scale(1.12) rotate(-4deg); }
+    82%, 100% { opacity: 0; transform: scale(1.25) rotate(-4deg); }
+  }
+
+  @keyframes highlightProgress {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(330%); }
+  }
 }
 
 /* ================= REDUCE MOTION ================= */

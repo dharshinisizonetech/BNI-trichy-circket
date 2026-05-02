@@ -22,10 +22,10 @@ const TEAMS = [
   "BNI Nest",
   "BNI Prince",
   "BNI Sparkp",
-  "Trichy A",
-  "Trichy B",
-  "PD A",
-  "PD B",
+  "Royals",
+  "Warriors",
+  "Oscar",
+  "Tycoon",
 ] as const;
 
 const ROLES = ["", "Batsman", "Bowler", "All Rounder"] as const;

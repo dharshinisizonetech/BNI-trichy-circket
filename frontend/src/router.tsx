@@ -7,6 +7,9 @@ import GroupPage from "./pages/GroupPage";
 import GroupMatchesPage from "./pages/GroupMatchesPage";
 import PointsTablePage from "./pages/PointsTablePage";
 import MatchesPage from "./pages/MatchesPage";
+import NewsPage from "./pages/NewsPage";
+import SponsorPage from "./pages/SponsorPage";
+import AdminPage from "./pages/AdminPage";
 import NotFound from "./pages/NotFound";
 
 export const router = createBrowserRouter([
@@ -41,6 +44,18 @@ export const router = createBrowserRouter([
       {
         path: "matches",
         element: <MatchesPage />,
+      },
+      {
+        path: "news",
+        element: <NewsPage />,
+      },
+      {
+        path: "admin",
+        element: <AdminPage />,
+      },
+      {
+        path: "sponsors/:sponsorSlug",
+        element: <SponsorPage />,
       },
       {
         path: "*",
